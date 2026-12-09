@@ -10,9 +10,9 @@ Personal portfolio of **Syed Muhammad Hamza Sultan (Hamzi)** — Full Stack AI D
 
 ## Screenshots
 
-![Desktop hero](docs/screenshots/desktop-hero.jpg)
+![Desktop hero](docs/screenshots/desktop-hero.svg)
 
-![Mobile hero](docs/screenshots/mobile-hero.jpg)
+![Mobile hero](docs/screenshots/mobile-hero.svg)
 
 ## Run locally
 
