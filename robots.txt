@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hamzicodes.vercel.app/sitemap.xml
