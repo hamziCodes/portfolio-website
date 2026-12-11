@@ -1,14 +1,13 @@
 "use strict";
-/* v8 decision picker: 9 hero photos, drag to reframe, zoom/fit/rotate/reset,
-   B&W, font/case/theme, draggable badges. Choices persist in localStorage.
+/* v8 decision picker (finalised): 6 shortlisted hero photos, drag to reframe,
+   zoom/fit/rotate/reset, B&W, draggable badges. Font locked to Fraunces,
+   case locked UPPERCASE (logo stays lowercase "hamza."), theme locked Cream.
+   Choices persist in localStorage.
    NOTE: assets/portrait.css was removed — its `.portrait img{content:url(...)}`
    rule replaced the hero image in Chromium, so thumb/arrow clicks changed the
    src attribute but the displayed photo never changed. */
 const PHOTOS = [
   { id: "01-polo", label: "Polo", src: "assets/photos/photo-01-polo.svg", alt: "Hamza Sultan in a polo shirt, arms crossed" },
-  { id: "02-suit", label: "Suit", src: "assets/photos/photo-02-suit.svg", alt: "Hamza Sultan in a suit" },
-  { id: "03-cap", label: "Cap", src: "assets/photos/photo-03-cap.svg", alt: "Hamza Sultan wearing a cap" },
-  { id: "04-mirror", label: "Mirror", src: "assets/photos/photo-04-mirror.svg", alt: "Hamza Sultan mirror selfie" },
   { id: "05-table-tennis", label: "Table Tennis", src: "assets/photos/photo-05-table-tennis.svg", alt: "Hamza Sultan playing table tennis at NIC" },
   { id: "06-hoodie", label: "Hoodie", src: "assets/photos/photo-06-hoodie.svg", alt: "Hamza Sultan in a hoodie" },
   { id: "07-vest", label: "Vest", src: "assets/photos/photo-07-vest.svg", alt: "Hamza Sultan in a waistcoat" },
@@ -19,21 +18,24 @@ const store = {
   get() { try { return JSON.parse(localStorage.getItem("hamza-picker") || "{}"); } catch (e) { return {}; } },
   set(v) { try { localStorage.setItem("hamza-picker", JSON.stringify(v)); } catch (e) {} },
 };
-/* v2 state: new defaults are UPPERCASE case + the six distinct fonts.
-   Stored v1 picks (Sentence case, old font keys) are dropped except the
-   photo choice and B&W, so the new defaults actually apply. */
+/* v3 state: font/case/theme locked (Fraunces / UPPERCASE / Cream), so only
+   photo, B&W, view and badge positions persist. Old photo indices remap:
+   0 Polo -> 0, 4 Table Tennis -> 1, 5 Hoodie -> 2, 6 Vest -> 3,
+   7 Vest Mountains -> 4, 8 Black Kurta -> 5; removed photos (Suit/Cap/Mirror)
+   fall back to Table Tennis. */
 const DEFAULT_VIEW = { zoom: 1, fit: false, rot: 0, x: 0, y: 0 };
 const raw = store.get();
-const state = { v: 2, photo: 4, bw: false, font: "editorial", case: "upper", theme: "cream", view: { ...DEFAULT_VIEW }, badges: {} };
-if (raw && raw.v === 2) {
+const REMAP = { 0: 0, 4: 1, 5: 2, 6: 3, 7: 4, 8: 5 };
+const state = { v: 3, photo: 1, bw: false, view: { ...DEFAULT_VIEW }, badges: {} };
+if (raw && raw.v === 3) {
   Object.assign(state, raw);
   state.view = Object.assign({ ...DEFAULT_VIEW }, raw.view || {});
   state.badges = raw.badges || {};
 } else if (raw) {
-  if (Number.isInteger(raw.photo) && raw.photo >= 0 && raw.photo < PHOTOS.length) state.photo = raw.photo;
+  if (Number.isInteger(raw.photo) && raw.photo in REMAP) state.photo = REMAP[raw.photo];
   state.bw = !!raw.bw;
+  state.badges = raw.badges || {};
 }
-const root = document.documentElement;
 const frame = document.getElementById("portrait-frame");
 const img = document.getElementById("portrait-img");
 const thumbs = document.getElementById("photo-thumbs");
@@ -182,15 +184,8 @@ function applyBw() {
 }
 bwBtn.addEventListener("click", () => { state.bw = !state.bw; applyBw(); save(); });
 
-/* ---------- font / case / theme pickers in the header ---------- */
-function applyDesign() {
-  root.dataset.font = state.font; root.dataset.case = state.case; root.dataset.theme = state.theme;
-  document.getElementById("font-picker").value = state.font;
-  document.getElementById("case-picker").value = state.case;
-  document.getElementById("theme-picker").value = state.theme;
-}
-document.getElementById("font-picker").addEventListener("change", (e) => { state.font = e.target.value; applyDesign(); save(); });
-document.getElementById("case-picker").addEventListener("change", (e) => { state.case = e.target.value; applyDesign(); save(); });
-document.getElementById("theme-picker").addEventListener("change", (e) => { state.theme = e.target.value; applyDesign(); save(); });
+/* ---------- design locked: Fraunces / UPPERCASE / Cream ----------
+   Font, case and theme pickers were removed at Hamzi's decision.
+   The locked values live as data attributes on <html> and in CSS. */
 
-applyPhoto(true); applyBw(); applyDesign(); renderView();
+applyPhoto(true); applyBw(); renderView();
