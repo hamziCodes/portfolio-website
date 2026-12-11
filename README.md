@@ -57,3 +57,13 @@ Hero, about, services, featured works (Wavia, Awaaz Khata, Spice Hut, IDS, CTXba
 - Wavia: https://wavia.vertexdevstudio.tech
 - CINQ Studios: https://cinqstudios.com
 - Email: hamza05sultan@gmail.com
+
+## v8 decision picker (`kai/v8-decision-picker`)
+Branch off main (v5 table-tennis). Same site, plus a decision panel:
+- **9 hero photos** in a scroller under the portrait window: Polo, Suit, Cap, Mirror, Table Tennis (main), Hoodie, Vest, Vest · Mountains (new), Black Kurta (new). Click a thumb or use ← →.
+- **Drag to reframe:** drag the photo inside the window, it zooms 1.35× and pans; double-click resets. Touch works too.
+- **B&W toggle** on the portrait, to check the black-and-white look.
+- **Font picker** (top left, next to HAMZA.): Editorial/Fraunces, Classic/Playfair, Modern/Sora, Grotesque/Bricolage, Elegant/Cormorant, Instrument Serif. Changes the whole site.
+- **Case toggle:** Sentence / lowercase / UPPERCASE for headings.
+- **Theme picker:** Cream (current), Midnight (dark), Aubergine (Wavia C2 palette).
+- Choices save in localStorage, so a refresh keeps the pick. This is a decision tool, not the shipped site: pick a photo/font/case/theme, then that choice gets baked into main.
