@@ -1,5 +1,6 @@
 "use strict";
-/* v8 decision picker (finalised): 6 shortlisted hero photos, drag to reframe,
+/* v8 decision picker (finalised): 5 shortlisted hero photos (Table Tennis removed
+   at Hamzi's decision), drag to reframe,
    zoom/fit/rotate/reset, B&W, draggable badges. Font locked to Fraunces,
    case locked UPPERCASE (logo stays lowercase "hamza."), theme locked Cream.
    Choices persist in localStorage.
@@ -8,7 +9,6 @@
    src attribute but the displayed photo never changed. */
 const PHOTOS = [
   { id: "01-polo", label: "Polo", src: "assets/photos/photo-01-polo.svg", alt: "Hamza Sultan in a polo shirt, arms crossed" },
-  { id: "05-table-tennis", label: "Table Tennis", src: "assets/photos/photo-05-table-tennis.svg", alt: "Hamza Sultan playing table tennis at NIC" },
   { id: "06-hoodie", label: "Hoodie", src: "assets/photos/photo-06-hoodie.svg", alt: "Hamza Sultan in a hoodie" },
   { id: "07-vest", label: "Vest", src: "assets/photos/photo-07-vest.svg", alt: "Hamza Sultan in a waistcoat" },
   { id: "08-vest-mountains", label: "Vest · Mountains", src: "assets/photos/photo-08-vest-mountains.svg", alt: "Hamza Sultan in a maroon waistcoat against mountains at sunset" },
@@ -18,21 +18,21 @@ const store = {
   get() { try { return JSON.parse(localStorage.getItem("hamza-picker") || "{}"); } catch (e) { return {}; } },
   set(v) { try { localStorage.setItem("hamza-picker", JSON.stringify(v)); } catch (e) {} },
 };
-/* v3 state: font/case/theme locked (Fraunces / UPPERCASE / Cream), so only
-   photo, B&W, view and badge positions persist. Old photo indices remap:
-   0 Polo -> 0, 4 Table Tennis -> 1, 5 Hoodie -> 2, 6 Vest -> 3,
-   7 Vest Mountains -> 4, 8 Black Kurta -> 5; removed photos (Suit/Cap/Mirror)
-   fall back to Table Tennis. */
+/* v4 state: font/case/theme locked (Fraunces / UPPERCASE / Cream), so only
+   photo, B&W, view and badge positions persist. v3 photo indices remap:
+   0 Polo -> 0, 1 Table Tennis (removed) -> 0 Polo, 2 Hoodie -> 1,
+   3 Vest -> 2, 4 Vest Mountains -> 3, 5 Black Kurta -> 4. */
 const DEFAULT_VIEW = { zoom: 1, fit: false, rot: 0, x: 0, y: 0 };
 const raw = store.get();
-const REMAP = { 0: 0, 4: 1, 5: 2, 6: 3, 7: 4, 8: 5 };
-const state = { v: 3, photo: 1, bw: false, view: { ...DEFAULT_VIEW }, badges: {} };
-if (raw && raw.v === 3) {
+const REMAP = { 0: 0, 1: 0, 2: 1, 3: 2, 4: 3, 5: 4 };
+const state = { v: 4, photo: 0, bw: false, view: { ...DEFAULT_VIEW }, badges: {} };
+if (raw && raw.v === 4) {
   Object.assign(state, raw);
   state.view = Object.assign({ ...DEFAULT_VIEW }, raw.view || {});
   state.badges = raw.badges || {};
 } else if (raw) {
   if (Number.isInteger(raw.photo) && raw.photo in REMAP) state.photo = REMAP[raw.photo];
+  else state.photo = 0;
   state.bw = !!raw.bw;
   state.badges = raw.badges || {};
 }
