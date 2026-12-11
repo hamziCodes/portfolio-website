@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-font="editorial" data-case="sentence" data-theme="cream">
+<html lang="en" data-font="editorial" data-case="upper" data-theme="cream">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,10 +17,12 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="assets/portrait.css">
+<!-- v8 fix: portrait.css REMOVED. Its `.portrait img{content:url(...)}` rule replaced the hero
+     image in Chromium, so thumb/arrow clicks changed src but the picture never changed.
+     Photos are SVG-wrapped JPEGs; no extra sheet is needed. Delete assets/portrait.css from the branch. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Syed Muhammad Hamza Sultan","alternateName":"Hamzi","jobTitle":"Full Stack AI Developer","address":{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"},"email":"hamza05sultan@gmail.com","url":"https://hamzicodes.vercel.app/","sameAs":["https://github.com/hamziCodes","https://www.linkedin.com/in/hamzasultan-dev/","https://www.instagram.com/hamzicodes.dev/","https://cinqstudios.com","https://wavia.vertexdevstudio.tech"]}
 </script>
@@ -31,20 +33,20 @@
 <div class="progress-bar" aria-hidden="true"></div>
 
 <header class="site-header" id="top">
-  <a class="brand" href="#top" aria-label="HAMZA home">HAMZA<span class="brand-dot">.</span></a>
+  <a class="brand" href="#top" aria-label="hamza. home">hamza<span class="brand-dot">.</span></a>
   <div class="design-controls" role="group" aria-label="Design picker">
     <label><span class="dc-label">Font</span> <select id="font-picker" aria-label="Font">
       <option value="editorial" selected>Editorial · Fraunces</option>
-      <option value="classic">Classic · Playfair</option>
       <option value="modern">Modern · Sora</option>
-      <option value="grotesque">Grotesque · Bricolage</option>
-      <option value="elegant">Elegant · Cormorant</option>
-      <option value="instrument">Instrument Serif</option>
+      <option value="grotesk">Grotesk · Space Grotesk</option>
+      <option value="mono">Mono · JetBrains Mono</option>
+      <option value="classic">Classic · Playfair</option>
+      <option value="instrument">Instrument · Instrument Serif</option>
     </select></label>
     <label><span class="dc-label">Case</span> <select id="case-picker" aria-label="Text case">
-      <option value="sentence" selected>Sentence</option>
+      <option value="sentence">Sentence</option>
       <option value="lower">lowercase</option>
-      <option value="upper">UPPERCASE</option>
+      <option value="upper" selected>UPPERCASE</option>
     </select></label>
     <label><span class="dc-label">Theme</span> <select id="theme-picker" aria-label="Colour theme">
       <option value="cream" selected>Cream</option>
@@ -94,7 +96,7 @@
     </div>
     <div class="hero-visual reveal">
       <div class="portrait-shape" aria-hidden="true"></div>
-      <figure class="portrait" id="portrait-frame">
+      <figure class="portrait" id="portrait-frame" tabindex="0" aria-label="Hero photo. Drag to reframe, arrow keys nudge, double-click resets.">
         <img id="portrait-img" src="assets/photos/photo-05-table-tennis.svg" alt="Hamza Sultan playing table tennis at NIC" width="720" height="1000" fetchpriority="high" draggable="false">
       </figure>
       <div class="photo-picker" aria-label="Photo picker">
@@ -105,11 +107,17 @@
           <button class="bw-toggle" id="bw-toggle" aria-pressed="false" type="button">B&amp;W</button>
         </div>
         <div class="photo-thumbs" id="photo-thumbs" role="tablist" aria-label="Choose hero photo"></div>
-        <p class="photo-hint">Drag the photo to reframe it · double-click to reset · B&amp;W checks the black-and-white look</p>
+        <div class="img-controls" aria-label="Photo controls">
+          <label class="zoom-control"><span>Zoom</span><input type="range" id="zoom-slider" min="1" max="2.5" step="0.05" value="1" aria-label="Zoom photo"><span id="zoom-val">1.00×</span></label>
+          <button type="button" class="imgctl-btn" id="fit-toggle" aria-pressed="false">Fit</button>
+          <button type="button" class="imgctl-btn" id="rotate-btn">Rotate ↻</button>
+          <button type="button" class="imgctl-btn" id="view-reset">Reset</button>
+        </div>
+        <p class="photo-hint">Drag the photo to reframe it · slider zooms · double-click resets · arrow keys nudge (Shift = 1px) · B&amp;W checks the black-and-white look</p>
       </div>
-      <div class="badge badge-latency float-a"><span class="badge-big">&lt;283ms</span><span>voice pipeline, full-duplex</span></div>
-      <div class="badge badge-lang float-b"><span class="badge-big">4 languages</span><span>Urdu · English · Arabic · Malay</span></div>
-      <div class="badge badge-uni float-c"><span>★</span> Bahria University · BSCS 7B</div>
+      <div class="badge badge-proof float-a" data-badge="proof" title="Drag to move"><span class="badge-big">5 founders</span><span>CINQ Studios · design + software</span></div>
+      <div class="badge badge-lang float-b" data-badge="lang" title="Drag to move"><span class="badge-big">2 languages</span><span>English · Urdu</span></div>
+      <div class="badge badge-uni float-c" data-badge="uni" title="Drag to move"><span>★</span> Bahria University · BSCS 7B</div>
     </div>
   </div>
   <a class="scroll-cue" href="#about" aria-label="Keep scrolling to about section">
@@ -328,7 +336,7 @@
 </main>
 
 <footer class="site-footer">
-  <a class="brand" href="#top">HAMZA<span class="brand-dot">.</span></a>
+  <a class="brand" href="#top">hamza<span class="brand-dot">.</span></a>
   <p>© <span id="year">2026</span> Syed Muhammad Hamza Sultan · Islamabad, Pakistan</p>
   <p class="footer-note">Voice AI work previously under VERTEX/studio now lives on as Wavia.</p>
   <a href="#top" class="text-link">Back to top ↑</a>

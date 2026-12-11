@@ -30,7 +30,7 @@ index.html          Page markup and content
 css/style.css       Design system, layout, responsive rules, animations
 js/main.js          Scroll reveals, parallax, magnetic buttons, counters, menu
 assets/favicon.svg  Favicon
-assets/portrait.css Hero portrait (embedded data URI, text-only push friendly)
+assets/photos/      9 hero photos as SVG-wrapped JPEGs (text-only push friendly)
 docs/screenshots/   Desktop and mobile hero screenshots
 ARCHITECTURE.md     How the site is put together
 SITEMAP.md          Sections and anchors
@@ -61,9 +61,12 @@ Hero, about, services, featured works (Wavia, Awaaz Khata, Spice Hut, IDS, CTXba
 ## v8 decision picker (`kai/v8-decision-picker`)
 Branch off main (v5 table-tennis). Same site, plus a decision panel:
 - **9 hero photos** in a scroller under the portrait window: Polo, Suit, Cap, Mirror, Table Tennis (main), Hoodie, Vest, Vest · Mountains (new), Black Kurta (new). Click a thumb or use ← →.
-- **Drag to reframe:** drag the photo inside the window, it zooms 1.35× and pans; double-click resets. Touch works too.
-- **B&W toggle** on the portrait, to check the black-and-white look.
-- **Font picker** (top left, next to HAMZA.): Editorial/Fraunces, Classic/Playfair, Modern/Sora, Grotesque/Bricolage, Elegant/Cormorant, Instrument Serif. Changes the whole site.
-- **Case toggle:** Sentence / lowercase / UPPERCASE for headings.
-- **Theme picker:** Cream (current), Midnight (dark), Aubergine (Wavia C2 palette).
-- Choices save in localStorage, so a refresh keeps the pick. This is a decision tool, not the shipped site: pick a photo/font/case/theme, then that choice gets baked into main.
+- **ROOT CAUSE (fixed):** the branch shipped `assets/portrait.css` with `.portrait img{content:url("data:image/webp…")}`, which replaces the hero image in Chromium — thumb/arrow clicks changed `src` and the counter, but the displayed photo never changed. The sheet is removed (delete it from the branch); photos are SVG-wrapped JPEGs, no extra sheet needed. Drag also rebuilt: one screen-aligned `translate → rotate → scale` transform with a zoom-dependent pan clamp.
+- **Image controls:** zoom slider (1–2.5×), Fit/Fill toggle, Rotate 90° steps, Reset. Free drag reframes (first drag zooms to 1.35×); arrow keys nudge 4px, Shift+arrows 1px; double-click resets. Pointer events throughout, so mouse + touch work; phone targets are 44px.
+- **Floating badges are draggable** (5 founders, languages, Bahria University) — drag moves the CSS `translate` property, so it composes with the float animation instead of fighting it; positions persist in localStorage.
+- **Badges:** "5 founders · CINQ Studios" (real fact from this README) replaces the <283ms latency badge; languages badge is English + Urdu only.
+- **Font picker** (top left, next to hamza.): six truly distinct families — Editorial/Fraunces, Modern/Sora, Grotesk/Space Grotesk, Mono/JetBrains Mono, Classic/Playfair Display, Instrument/Instrument Serif. Each changes display, body and labels. Changes the whole site.
+- **Case:** UPPERCASE is the default for headings, brand and buttons; the logo itself stays lowercase "hamza." in every mode. Sentence/lowercase still selectable.
+- **Theme picker:** Cream (default), Midnight (dark), Aubergine (Wavia C2 palette).
+- **Colour:** Services uses a deep violet-ink tone (#221334 / #2d1b47) — the complement of the cream/coral/yellow palette — and the CTXbank card (5th project) uses the same violet gradient (#221334 → #6d28d9) instead of the muddy near-black.
+- Choices save in localStorage (v2 key — v1 Sentence-case picks are reset so the new UPPERCASE default applies; photo choice and B&W carry over). This is a decision tool, not the shipped site: pick a photo/font/case/theme, then that choice gets baked into main.
