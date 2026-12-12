@@ -16,11 +16,13 @@ document.querySelectorAll(".reveal").forEach((el) => revealIO.observe(el));
 
 /* header state + progress bar */
 const header = document.querySelector(".site-header");
+const heroEl = document.querySelector(".hero");
 const progress = document.querySelector(".progress-bar");
 let ticking = false;
 function onScroll() {
   const y = window.scrollY;
   header.classList.toggle("scrolled", y > 40);
+  header.classList.toggle("compact", y > (heroEl ? heroEl.offsetHeight - 90 : 600));
   const max = document.documentElement.scrollHeight - innerHeight;
   progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
   ticking = false;
