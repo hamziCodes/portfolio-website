@@ -349,3 +349,7 @@ img.emoji{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin
   .photo-hint{display:none}
   .hero-visual{margin-top:.4rem}
 }
+
+/* easter eggs */
+.egg-fall{position:fixed;top:-60px;z-index:200;pointer-events:none;animation:egg-fall linear forwards}
+@keyframes egg-fall{to{transform:translateY(115vh) rotate(340deg)}}
