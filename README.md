@@ -1,13 +1,13 @@
 # HAMZA. — Voice AI Developer Portfolio
 
-Personal portfolio of **Syed Muhammad Hamza Sultan (Hamzi)** — Full Stack AI Developer in Islamabad, Founder of [Wavia](https://wavia.vertexdevstudio.tech), CEO of [CINQ Studios](https://cinqstudios.com), final-year BSCS (Data Science & ML) at Bahria University.
+Personal portfolio of **Syed M. Hamza Sultan (Hamzi)** — Full Stack AI Developer in Islamabad, Founder of [Wavia](https://wavia.vertexdevstudio.tech), CEO of [CINQ Studios](https://cinqstudios.com), final-year BSCS (Data Science & ML) at Bahria University.
 
 ## This version
 
 - **Branch:** `main`
 - **Hero photo:** Hoodie, black & white
 - Final site — the decision picker (photo scroller, drag/zoom/fit/rotate, B&W toggle) was removed before this went on main. The hero photo is fixed; only the floating badges can still be dragged, and they scale with the picture frame.
-- Badges (floating, on the portrait): `🎓 Final year · still figuring it out`, `🤖 Blame the AI · it did it (but I fix it)`, `☕ Runs on coffee · and deadlines` — draggable, positions saved in `localStorage` (`hamza-badges`). Emoji are self-hosted Twemoji images (CC-BY 4.0) so they look identical on every device.
+- Badges (floating, on the portrait): `🎓 Final year · still figuring it out`, `🤖 Blame the AI · it did it (but I fix it)`, `☕ Runs on coffee · and deadlines` — draggable, positions saved in `localStorage` (`hamza-badges`). Emoji are the real Apple iOS emoji artwork (via the emoji-datasource-apple package), embedded in the page so they look identical on every device.
 
 ## Screenshots
 
