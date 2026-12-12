@@ -353,3 +353,22 @@ img.emoji{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin
 /* easter eggs */
 .egg-fall{position:fixed;top:-60px;z-index:200;pointer-events:none;animation:egg-fall linear forwards}
 @keyframes egg-fall{to{transform:translateY(115vh) rotate(340deg)}}
+
+/* easter egg: game-control reveal */
+.egg-overlay{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
+  background:rgba(22,19,15,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .45s;cursor:pointer}
+.egg-overlay.show{opacity:1}
+.egg-panel{background:var(--cream);border:3px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--yellow);
+  padding:clamp(1.4rem,4svh,2.4rem) clamp(1.6rem,4vw,3rem);max-width:min(620px,92vw);transform:translateY(24px) scale(.97);
+  transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.egg-overlay.show .egg-panel{transform:none}
+.egg-panel h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.7rem,4.5svh,2.4rem);margin-bottom:.3rem}
+.egg-panel h2 em{font-style:italic;color:var(--coral-deep)}
+.egg-panel>p{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1.4rem}
+.egg-row{display:flex;align-items:center;gap:1rem;padding:.65rem 0;border-top:2px dashed var(--line)}
+.egg-keys{display:flex;gap:.3rem;flex:0 0 auto;flex-wrap:wrap;max-width:230px}
+.egg-key{font-family:var(--mono);font-weight:700;font-size:.78rem;background:var(--card);border:2px solid var(--ink);
+  border-radius:8px;padding:.28rem .55rem;box-shadow:2.5px 2.5px 0 var(--ink)}
+.egg-row span:last-child{font-size:.95rem;color:var(--ink-soft)}
+.egg-row strong{color:var(--ink)}
+.badge.resetting{transition:translate .9s cubic-bezier(.2,.9,.3,1.15)}
