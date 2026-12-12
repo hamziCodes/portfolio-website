@@ -96,11 +96,10 @@ if (finePointer && !reduced) {
   const hero = document.querySelector(".hero");
   const portrait = document.querySelector(".portrait");
   const shape = document.querySelector(".portrait-shape");
-  const bgWord = document.querySelector(".hero-bg-word");
   hero.addEventListener("mousemove", (e) => {
     const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
     portrait.style.transform = `translate(${nx * 14}px, ${ny * 10}px)`;
     shape.style.transform = `rotate(-4deg) translate(${nx * -22}px, ${ny * -16}px)`;
-    bgWord.style.transform = `translateX(${nx * -30}px)`;
   });
 }
+

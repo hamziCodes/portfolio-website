@@ -4,9 +4,10 @@ Personal portfolio of **Syed Muhammad Hamza Sultan (Hamzi)** — Full Stack AI D
 
 ## This version
 
-- **Branch:** `main` (table-tennis version, for now)
-- **Hero photo:** Table tennis at NIC
-- Chosen from seven photo versions of the same site on branches `kai/v1-polo` … `kai/v7-vest`.
+- **Branch:** `main`
+- **Hero photo:** Hoodie, black & white
+- Final site — the decision picker (photo scroller, drag/zoom/fit/rotate, B&W toggle) was removed before this went on main. The hero photo is fixed; only the floating badges can still be dragged, and they scale with the picture frame.
+- Badges (floating, on the portrait): `🎓 Final year · still figuring it out`, `🤖 Blame the AI · it did it (but I fix it)`, `☕ Runs on coffee · and deadlines` — draggable, positions saved in `localStorage` (`hamza-badges`). Emoji are self-hosted Twemoji images (CC-BY 4.0) so they look identical on every device.
 
 ## Screenshots
 
@@ -29,8 +30,9 @@ python3 -m http.server 8000
 index.html          Page markup and content
 css/style.css       Design system, layout, responsive rules, animations
 js/main.js          Scroll reveals, parallax, magnetic buttons, counters, menu
+js/photos.js        Draggable floating badges (positions persist)
 assets/favicon.svg  Favicon
-assets/portrait.css Hero portrait (embedded data URI, text-only push friendly)
+assets/photos/      Hero photo (Hoodie, B&W)
 docs/screenshots/   Desktop and mobile hero screenshots
 ARCHITECTURE.md     How the site is put together
 SITEMAP.md          Sections and anchors
@@ -42,7 +44,7 @@ robots.txt          Crawler rules
 ## Design and animation notes
 
 - Cream editorial layout, Fraunces serif display type, coral/yellow/blue accents.
-- Ghost "HAMZA" word runs vertically in Space Mono outline along the left edge, clear of the portrait.
+- Hero fits the viewport on any desktop screen: type, portrait and spacing scale with vw and svh, nothing cut off.
 - Scroll reveals, hero parallax, slanted tech ticker, magnetic buttons, cursor ring, card tilt, animated counters.
 - Responsive for phone and desktop; `prefers-reduced-motion` respected; semantic landmarks, skip link, focus rings.
 
@@ -57,3 +59,5 @@ Hero, about, services, featured works (Wavia, Awaaz Khata, Spice Hut, IDS, CTXba
 - Wavia: https://wavia.vertexdevstudio.tech
 - CINQ Studios: https://cinqstudios.com
 - Email: hamza05sultan@gmail.com
+
+Emoji artwork in the hero badges is the real Apple iOS emoji art, self-hosted from the emoji-datasource-apple package (Apple artwork, used the way sites normally do it) so the emojis look identical on every device.

@@ -27,7 +27,7 @@ design language recreated, content/brand fully Hamzi's.
 - Floating proof badges (latency, languages, university).
 - Slanted coral marquee ticker between hero and about.
 - Hard-shadow cards (offset solid shadow, lifts to yellow/coral on hover).
-- Coral stats band with animated counters. Ghost outline "HAMZA" behind hero.
+- Coral stats band with animated counters.
 
 ## Motion rules
 - Reveals: fade + 34px rise, 0.8s expo-out, once. Hero staggered 90ms.
