@@ -102,3 +102,4 @@ if (finePointer && !reduced) {
     shape.style.transform = `rotate(-4deg) translate(${nx * -22}px, ${ny * -16}px)`;
   });
 }
+

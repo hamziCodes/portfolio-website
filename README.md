@@ -1,12 +1,13 @@
 # HAMZA. — Voice AI Developer Portfolio
 
-Personal portfolio of **Syed Muhammad Hamza Sultan (Hamzi)** — Full Stack AI Developer in Islamabad, Founder of [Wavia](https://wavia.vertexdevstudio.tech), CEO of [CINQ Studios](https://cinqstudios.com), final-year BSCS (Data Science & ML) at Bahria University.
+Personal portfolio of **Syed M. Hamza Sultan (Hamzi)** — Full Stack AI Developer in Islamabad, Founder of [Wavia](https://wavia.vertexdevstudio.tech), CEO of [CINQ Studios](https://cinqstudios.com), final-year BSCS (Data Science & ML) at Bahria University.
 
 ## This version
 
-- **Branch:** `main` (table-tennis version, for now)
-- **Hero photo:** Table tennis at NIC
-- Chosen from seven photo versions of the same site on branches `kai/v1-polo` … `kai/v7-vest`.
+- **Branch:** `kai/v8-decision-picker` (decision branch — not the live site)
+- **Hero photo:** Hoodie, black & white
+- Same final hero as `main` (Hoodie, black & white, roles under the frame, personal badges) **plus the decision picker**: 5 shortlisted photos, **Upload mine** to try a photo from your own device (downscaled in the browser, kept in `localStorage` on that device only), drag to reframe, zoom/fit/rotate/reset, B&W toggle. Opens exactly like main; choices persist in `localStorage` (`hamza-picker`).
+- Badges (floating, on the portrait): `🎓 Final year · still figuring it out`, `🤖 Blame the AI · it did it (but I fix it)`, `☕ Runs on coffee · and deadlines` — draggable, positions saved in `localStorage` (`hamza-badges`). Emoji are the real Apple iOS emoji artwork (via the emoji-datasource-apple package), embedded in the page so they look identical on every device.
 
 ## Screenshots
 
@@ -29,8 +30,9 @@ python3 -m http.server 8000
 index.html          Page markup and content
 css/style.css       Design system, layout, responsive rules, animations
 js/main.js          Scroll reveals, parallax, magnetic buttons, counters, menu
+js/photos.js        Draggable floating badges (positions persist)
 assets/favicon.svg  Favicon
-assets/photos/      6 shortlisted hero photos as SVG-wrapped JPEGs (text-only push friendly)
+assets/photos/      Hero photo (Hoodie, B&W)
 docs/screenshots/   Desktop and mobile hero screenshots
 ARCHITECTURE.md     How the site is put together
 SITEMAP.md          Sections and anchors
@@ -42,7 +44,7 @@ robots.txt          Crawler rules
 ## Design and animation notes
 
 - Cream editorial layout, Fraunces serif display type, coral/yellow/blue accents.
-- Ghost "hamza" word runs vertically in lowercase Fraunces italic along the left edge, clear of the portrait.
+- Hero fits the viewport on any desktop screen: type, portrait and spacing scale with vw and svh, nothing cut off.
 - Scroll reveals, hero parallax, slanted tech ticker, magnetic buttons, cursor ring, card tilt, animated counters.
 - Responsive for phone and desktop; `prefers-reduced-motion` respected; semantic landmarks, skip link, focus rings.
 
@@ -58,13 +60,4 @@ Hero, about, services, featured works (Wavia, Awaaz Khata, Spice Hut, IDS, CTXba
 - CINQ Studios: https://cinqstudios.com
 - Email: hamza05sultan@gmail.com
 
-## v8 decision picker (`kai/v8-decision-picker`)
-Branch off main (v5 table-tennis). Same site, plus a decision panel:
-- **Final shortlist, 5 hero photos** in a scroller under the portrait window: Polo, Hoodie, Vest, Vest · Mountains (new), Black Kurta (new). Click a thumb or use ← →. Suit, Cap, Mirror and Table Tennis were cut at Hamzi's decision.
-- **ROOT CAUSE (fixed):** the branch shipped `assets/portrait.css` with `.portrait img{content:url("data:image/webp…")}`, which replaces the hero image in Chromium — thumb/arrow clicks changed `src` and the counter, but the displayed photo never changed. The sheet is removed (delete it from the branch); photos are SVG-wrapped JPEGs, no extra sheet needed. Drag also rebuilt: one screen-aligned `translate → rotate → scale` transform with a zoom-dependent pan clamp.
-- **Image controls:** zoom slider (1–2.5×), Fit/Fill toggle, Rotate 90° steps, Reset. Free drag reframes (first drag zooms to 1.35×); arrow keys nudge 4px, Shift+arrows 1px; double-click resets. Pointer events throughout, so mouse + touch work; phone targets are 44px.
-- **Floating badges are draggable** (5 founders, languages, Bahria University) — drag moves the CSS `translate` property, so it composes with the float animation instead of fighting it; positions persist in localStorage.
-- **Badges:** "5 founders · CINQ Studios" (real fact from this README) replaces the <283ms latency badge; languages badge is English + Urdu only.
-- **Locked design (pickers removed):** font is the original Fraunces, case is UPPERCASE for headings/brand/buttons with the logo staying lowercase "hamza.", theme is Cream. The vertical word on the left edge is lowercase "hamza" in Fraunces.
-- **Colour:** Services uses a deep violet-ink tone (#221334 / #2d1b47) — the complement of the cream/coral/yellow palette — and the CTXbank card (5th project) uses the same violet gradient (#221334 → #6d28d9) instead of the muddy near-black.
-- Choices save in localStorage (v3 key — old photo indices remap to the 5-photo shortlist, removed photos fall back to Polo; photo choice and B&W carry over). This is a decision tool, not the shipped site: pick a photo, then that choice gets baked into main.
+Emoji artwork in the hero badges is the real Apple iOS emoji art, self-hosted from the emoji-datasource-apple package (Apple artwork, used the way sites normally do it) so the emojis look identical on every device.

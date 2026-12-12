@@ -1,12 +1,10 @@
 "use strict";
-/* v8 decision picker (finalised): 5 shortlisted hero photos (Table Tennis removed
-   at Hamzi's decision), drag to reframe,
-   zoom/fit/rotate/reset, B&W, draggable badges. Font locked to Fraunces,
-   case locked UPPERCASE (logo stays lowercase "hamza."), theme locked Cream.
-   Choices persist in localStorage.
-   NOTE: assets/portrait.css was removed — its `.portrait img{content:url(...)}`
-   rule replaced the hero image in Chromium, so thumb/arrow clicks changed the
-   src attribute but the displayed photo never changed. */
+/* v8 decision picker: the final main-site hero (hoodie B&W, personal badges,
+   roles under the frame) plus the decision tools — 5 shortlisted photos,
+   upload-your-own, drag to reframe, zoom/fit/rotate/reset, B&W, draggable
+   badges. Opens exactly like main (Hoodie, B&W on); choices persist in
+   localStorage. Uploaded photos are downscaled in the browser and kept in
+   localStorage on this device only — nothing is sent anywhere. */
 const PHOTOS = [
   { id: "01-polo", label: "Polo", src: "assets/photos/photo-01-polo.svg", alt: "Hamza Sultan in a polo shirt, arms crossed" },
   { id: "06-hoodie", label: "Hoodie", src: "assets/photos/photo-06-hoodie.svg", alt: "Hamza Sultan in a hoodie" },
@@ -16,26 +14,25 @@ const PHOTOS = [
 ];
 const store = {
   get() { try { return JSON.parse(localStorage.getItem("hamza-picker") || "{}"); } catch (e) { return {}; } },
-  set(v) { try { localStorage.setItem("hamza-picker", JSON.stringify(v)); } catch (e) {} },
+  set(v) { try { localStorage.setItem("hamza-picker", JSON.stringify(v)); return true; } catch (e) { return false; } },
 };
-/* v4 state: font/case/theme locked (Fraunces / UPPERCASE / Cream), so only
-   photo, B&W, view and badge positions persist. v3 photo indices remap:
-   0 Polo -> 0, 1 Table Tennis (removed) -> 0 Polo, 2 Hoodie -> 1,
-   3 Vest -> 2, 4 Vest Mountains -> 3, 5 Black Kurta -> 4. */
+/* v5 state: defaults match the finalised main site (Hoodie, B&W on).
+   Older saved state only carries badge positions over, so the branch
+   always opens looking like main until Hamzi changes something. */
 const DEFAULT_VIEW = { zoom: 1, fit: false, rot: 0, x: 0, y: 0 };
 const raw = store.get();
-const REMAP = { 0: 0, 1: 0, 2: 1, 3: 2, 4: 3, 5: 4 };
-const state = { v: 4, photo: 0, bw: false, view: { ...DEFAULT_VIEW }, badges: {} };
-if (raw && raw.v === 4) {
+const state = { v: 5, photo: 1, bw: true, view: { ...DEFAULT_VIEW }, badges: {}, custom: null };
+if (raw && raw.v === 5) {
   Object.assign(state, raw);
   state.view = Object.assign({ ...DEFAULT_VIEW }, raw.view || {});
   state.badges = raw.badges || {};
 } else if (raw) {
-  if (Number.isInteger(raw.photo) && raw.photo in REMAP) state.photo = REMAP[raw.photo];
-  else state.photo = 0;
-  state.bw = !!raw.bw;
   state.badges = raw.badges || {};
 }
+if (state.custom && state.custom.src) {
+  PHOTOS.push({ id: "custom", label: state.custom.label || "My photo", src: state.custom.src, alt: "Uploaded hero photo" });
+}
+if (!Number.isInteger(state.photo) || state.photo < 0 || state.photo >= PHOTOS.length) state.photo = 1;
 const frame = document.getElementById("portrait-frame");
 const img = document.getElementById("portrait-img");
 const thumbs = document.getElementById("photo-thumbs");
@@ -47,17 +44,19 @@ const zoomVal = document.getElementById("zoom-val");
 const fitBtn = document.getElementById("fit-toggle");
 const rotateBtn = document.getElementById("rotate-btn");
 const resetBtn = document.getElementById("view-reset");
-function save() { store.set(state); }
+function save() { return store.set(state); }
 
 /* ---------- photo switching ---------- */
-PHOTOS.forEach((p, i) => {
+function addThumb(p, i) {
   const b = document.createElement("button");
   b.type = "button"; b.className = "photo-thumb"; b.setAttribute("role", "tab");
   b.setAttribute("aria-label", p.label);
   b.innerHTML = `<img src="${p.src}" alt="" loading="lazy" draggable="false"><span>${p.label}</span>`;
   b.addEventListener("click", () => selectPhoto(i));
   thumbs.appendChild(b);
-});
+  return b;
+}
+PHOTOS.forEach((p, i) => addThumb(p, i));
 function applyPhoto(keepView) {
   const p = PHOTOS[state.photo];
   img.src = p.src; img.alt = p.alt;
@@ -72,6 +71,50 @@ function applyPhoto(keepView) {
 function selectPhoto(i) { state.photo = (i + PHOTOS.length) % PHOTOS.length; applyPhoto(false); save(); }
 document.getElementById("photo-prev").addEventListener("click", () => selectPhoto(state.photo - 1));
 document.getElementById("photo-next").addEventListener("click", () => selectPhoto(state.photo + 1));
+
+/* ---------- upload your own photo ----------
+   Picked from this device, downscaled to max 1200px wide in the browser,
+   added to the picker as "My photo" and kept in localStorage so it is
+   still here next visit. Re-uploading replaces it. */
+const uploadBtn = document.getElementById("upload-btn");
+const uploadInput = document.getElementById("upload-input");
+uploadBtn.addEventListener("click", () => uploadInput.click());
+uploadInput.addEventListener("change", () => {
+  const file = uploadInput.files && uploadInput.files[0];
+  uploadInput.value = "";
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const probe = new Image();
+  probe.onload = () => {
+    const maxW = 1200;
+    const scale = Math.min(1, maxW / probe.naturalWidth);
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(probe.naturalWidth * scale);
+    canvas.height = Math.round(probe.naturalHeight * scale);
+    canvas.getContext("2d").drawImage(probe, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    const src = canvas.toDataURL("image/jpeg", 0.85);
+    const label = "My photo";
+    state.custom = { label, src };
+    const existing = PHOTOS.findIndex((p) => p.id === "custom");
+    if (existing >= 0) {
+      PHOTOS[existing] = { id: "custom", label, src, alt: "Uploaded hero photo" };
+      const thumb = thumbs.querySelectorAll(".photo-thumb")[existing];
+      thumb.querySelector("img").src = src;
+      state.photo = existing;
+    } else {
+      PHOTOS.push({ id: "custom", label, src, alt: "Uploaded hero photo" });
+      addThumb(PHOTOS[PHOTOS.length - 1], PHOTOS.length - 1);
+      state.photo = PHOTOS.length - 1;
+    }
+    applyPhoto(false);
+    if (!save()) {
+      /* storage full: keep it for this session, drop it from saved state */
+      const keep = state.custom; state.custom = null; save(); state.custom = keep;
+    }
+  };
+  probe.src = url;
+});
 
 /* ---------- image view: zoom / fit / rotate / free drag ----------
    One transform, screen-aligned: translate (pan) then rotate then scale.
@@ -141,15 +184,20 @@ frame.addEventListener("keydown", (e) => {
 
 /* ---------- draggable floating badges ----------
    Drag writes the CSS `translate` property; the float animation owns
-   `transform`, so the two compose instead of fighting. Positions persist. */
-const supportsTranslate = "translate" in document.body.style;
+   `transform`, so the two compose instead of fighting. Positions persist.
+   Same storage key as main, so badge spots carry between the two. */
+const badgeStore = {
+  get() { try { return JSON.parse(localStorage.getItem("hamza-badges") || "{}"); } catch (e) { return {}; } },
+  set(v) { try { localStorage.setItem("hamza-badges", JSON.stringify(v)); } catch (e) {} },
+};
+const badgePos = badgeStore.get();
 document.querySelectorAll(".badge").forEach((badge) => {
   const key = badge.dataset.badge || badge.className;
-  const off = (state.badges[key] && typeof state.badges[key].x === "number")
-    ? { ...state.badges[key] } : { x: 0, y: 0 };
+  const off = (badgePos[key] && typeof badgePos[key].x === "number")
+    ? { ...badgePos[key] } : { x: 0, y: 0 };
   badge._off = off;
   const paint = () => {
-    if (supportsTranslate) badge.style.translate = `${off.x}px ${off.y}px`;
+    if ("translate" in document.body.style) badge.style.translate = `${off.x}px ${off.y}px`;
     else { badge.classList.add("placed"); badge.style.transform = `translate(${off.x}px, ${off.y}px)`; }
   };
   paint();
@@ -170,7 +218,7 @@ document.querySelectorAll(".badge").forEach((badge) => {
   const bend = () => {
     if (!bd) return;
     bd = false; badge.classList.remove("dragging");
-    if (bmoved) { state.badges[key] = { ...off }; save(); }
+    if (bmoved) { badgePos[key] = { ...off }; badgeStore.set(badgePos); }
   };
   badge.addEventListener("pointerup", bend);
   badge.addEventListener("pointercancel", bend);
@@ -183,9 +231,5 @@ function applyBw() {
   bwBtn.classList.toggle("on", state.bw);
 }
 bwBtn.addEventListener("click", () => { state.bw = !state.bw; applyBw(); save(); });
-
-/* ---------- design locked: Fraunces / UPPERCASE / Cream ----------
-   Font, case and theme pickers were removed at Hamzi's decision.
-   The locked values live as data attributes on <html> and in CSS. */
 
 applyPhoto(true); applyBw(); renderView();
