@@ -30,6 +30,12 @@ function onScroll() {
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
 
+/* back to top */
+document.getElementById("back-to-top").addEventListener("click", (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+});
+
 /* mobile menu */
 const menuBtn = document.querySelector(".menu-btn");
 const mobileMenu = document.getElementById("mobile-menu");
@@ -43,21 +49,6 @@ menuBtn.addEventListener("click", () => setMenu(mobileMenu.hidden));
 mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !mobileMenu.hidden) setMenu(false); });
 
-/* counters */
-function animateCount(el) {
-  const target = Number(el.dataset.count), pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
-  if (reduced) { el.textContent = pre + target + suf; return; }
-  const t0 = performance.now(), dur = 1400;
-  (function frame(t) {
-    const p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = pre + Math.round(target * eased) + suf;
-    if (p < 1) requestAnimationFrame(frame);
-  })(t0);
-}
-const countIO = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) { animateCount(e.target); countIO.unobserve(e.target); } });
-}, { threshold: 0.5 });
-document.querySelectorAll("[data-count]").forEach((el) => countIO.observe(el));
 
 if (finePointer && !reduced) {
   /* cursor accent */
