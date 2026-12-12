@@ -293,3 +293,7 @@ img.emoji{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin
 /* work cards stack and reveal as you scroll */
 .js .project.reveal{transform:translateY(56px) scale(.985)}
 .js .project.reveal.in{transform:none}
+
+/* easter eggs */
+.egg-fall{position:fixed;top:-60px;z-index:200;pointer-events:none;animation:egg-fall linear forwards}
+@keyframes egg-fall{to{transform:translateY(115vh) rotate(340deg)}}
