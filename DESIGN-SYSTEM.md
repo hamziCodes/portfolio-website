@@ -11,8 +11,10 @@ design language recreated, content/brand fully Hamzi's.
 | `--ink` | `#16130f` | Text, borders, dark sections |
 | `--ink-soft` | `#4a443a` | Body copy |
 | `--yellow` | `#ffc531` | Portrait shape, highlights, hover shadows |
-| `--coral` | `#ff6b57` | Ticker, stats band, accents |
-| `--coral-deep` | `#d94f3d` | Coral text on cream (contrast-safe) |
+| `--coral` | `#ff6b57` | Marquees (ink text), accents |
+| `--coral-deep` | `#d94f3d` | Large coral headline words on cream |
+| `--coral-text` | `#b83a2a` | Small coral text on cream (4.5:1 or better) |
+| `--deep` / `--deep-2` | `#132042` / `#1b2b55` | Dark surfaces (blue ink) |
 | `--blue` | `#2b5cff` | Primary CTA |
 | `--line` | `#ddd2bf` | Hairlines, offset shadows |
 | `--card` | `#fffdf7` | Card surfaces |
@@ -35,7 +37,8 @@ design language recreated, content/brand fully Hamzi's.
 - Marquee pauses on hover. Everything off under `prefers-reduced-motion`.
 
 ## Layout
-- Max width 1320px, fluid gutters clamp(1.2rem, 4vw, 3.5rem).
+- One column (`--col`) for nav, sections and footer: 1320px up to 1920, growing past it.
+- Root font size scales past 1920x1080, capped at 1.25x.
 - Breakpoints: 1020px (grids → 2 col), 820px (mobile menu, stacked hero/projects),
   560px (single column, full-width CTAs).
-- Radius: 22px cards, 28px projects, pill buttons/chips. Borders 2–2.5px ink.
+- Radius: buttons 6px with hard offset shadow; cards 22px, projects 28px; pill tags. Borders 2–2.5px ink.
