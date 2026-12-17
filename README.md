@@ -1,6 +1,6 @@
 # HAMZA. — Voice AI Developer Portfolio
 
-Personal portfolio of **Syed M. Hamza Sultan (Hamzi)** — Full Stack AI Developer in Islamabad, Founder of [Wavia](https://wavia.vertexdevstudio.tech), CEO of [CINQ Studios](https://cinqstudios.com), final-year BSCS (Data Science & ML) at Bahria University.
+Personal portfolio of **Syed M. Hamza Sultan (Hamzi)** — Full Stack AI Developer in Islamabad, Founder of [Wavia](https://wavia.hamzicodes.me), CEO of [CINQ Studios](https://cinqstudios.com), final-year BSCS (Data Science & ML) at Bahria University.
 
 ## This version
 
@@ -56,8 +56,8 @@ Hero, about, services, featured works (Wavia, Awaaz Khata, Spice Hut, IDS, CTXba
 
 - GitHub: https://github.com/hamziCodes
 - LinkedIn: https://www.linkedin.com/in/hamzasultan-dev/
-- Wavia: https://wavia.vertexdevstudio.tech
+- Wavia: https://wavia.hamzicodes.me
 - CINQ Studios: https://cinqstudios.com
-- Email: hamza05sultan@gmail.com
+- Email: contact@hamzicodes.me
 
 Emoji artwork in the hero badges is the real Apple iOS emoji art, self-hosted from the emoji-datasource-apple package (Apple artwork, used the way sites normally do it) so the emojis look identical on every device.
