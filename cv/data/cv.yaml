@@ -1,0 +1,222 @@
+# ===========================================================================
+#  SINGLE SOURCE OF TRUTH for every CV variant.
+#  Edit THIS file only, then run:   python cv/build.py
+#
+#  tags     : keywords used to pick/reorder things for tailored CVs.
+#  variants : which CVs an item may appear in (jobs / personal / scholarship).
+#             Omit = appears everywhere.  A bullet can also carry `variants`.
+#  priority : higher = kept first when space is tight (default 5).
+#  Bullets  : keep to ~2 per entry, one or two lines each, claims you can defend.
+# ===========================================================================
+
+basics:
+  name: Syed Muhammad Hamza Sultan
+  email: contact@hamzicodes.me
+  phone: "+92 320-2929511"
+  location: Islamabad, Pakistan
+  links:
+    - { label: hamzicodes.me,                url: "https://hamzicodes.me" }
+    - { label: github.com/hamziCodes,        url: "https://github.com/hamziCodes" }
+    - { label: linkedin.com/in/hamzasultan-dev, url: "https://www.linkedin.com/in/hamzasultan-dev/" }
+
+# One summary per variant (jobs is the short one). Tailored CVs reuse `jobs`
+# unless the tailor file supplies its own `summary`.
+summary:
+  jobs: >-
+    Final-year BSCS (Data Science & ML) student at Bahria University, co-founder and CEO of CINQ Studios and
+    founder of Wavia, a real-time voice AI engine. I work in voice AI, NLP and full-stack products: research,
+    strategy, AI-assisted build, test, ship.
+  personal: >-
+    Final-year BSCS (Data Science & ML) student at Bahria University in Islamabad. Co-founder and CEO of CINQ Studios,
+    a five-founder design and custom software agency, and founder of Wavia, a real-time voice AI engine. My work sits in
+    voice AI, NLP and full-stack products. I build with AI assistance inside a deliberate loop of research, strategy,
+    build, test and ship, and I am clear about what is proven and what is still planned.
+  scholarship: >-
+    Final-year BSCS (Data Science & ML) student at Bahria University (CGPA 3.4). My final year project, Awaaz Khata, is a
+    voice and document ledger for Pakistani micro-retailers, built with an industrial partner and academic co-supervision.
+    Alongside my degree I co-lead a software agency and founded a voice AI engine. I want to turn applied NLP and speech
+    work into tools that small businesses in Pakistan can use.
+
+education:
+  - id: bahria
+    org: Bahria University
+    place: Islamabad, Pakistan
+    role: "Bachelor of Science in Computer Science (DS/ML Major) | CGPA: 3.4"
+    dates: Sep. 2023 – Present
+    tags: [education, ml, data-science, nlp]
+    bullets:
+      - text: "Final year. Coursework: Big Data Analytics, Advanced Database Systems, Software Design & Architecture, Machine Learning."
+        variants: [personal, scholarship]
+        tags: [ml, data-science, databases]
+      - text: "Final Year Project: Awaaz Khata (see Projects). Supervisor: Dr. Asad Ullah. Academic co-supervisor: Dr. Muhammad Raza Ali, ASCEND Lab, NUST."
+        variants: [scholarship]
+        tags: [nlp, speech]
+  - id: icas
+    org: Islamabad College of Arts and Sciences
+    place: Islamabad, Pakistan
+    role: O & A Levels (Mathematics / Computer Science)
+    dates: Aug. 2019 – Jul. 2023
+    tags: [education]
+    variants: [personal, scholarship, jobs]
+    bullets: []
+
+experience:
+  - id: cinq
+    org: CINQ Studios
+    place: Islamabad, Pakistan
+    role: Co-founder & Chief Executive Officer
+    dates: Sep. 2025 – Present
+    tags: [leadership, client, product, full-stack, delivery]
+    priority: 9
+    bullets:
+      - text: "Co-founded an equal-equity, five-founder design and custom software agency. My lane: outreach, demos, closing, client onboarding and delivery oversight."
+        tags: [leadership, client, sales]
+        priority: 9
+      - text: "Delivered the Spice Hut app, website and POS for a ~10-branch Canadian restaurant chain (Mar–May 2026), including App Store release."
+        tags: [flutter, mobile, ios, full-stack, client, delivery]
+        priority: 8
+  - id: wavia
+    org: Wavia
+    place: Islamabad, Pakistan
+    role: Founder
+    dates: Sep. 2025 – Present
+    tags: [voice-ai, ai, llm, stt, tts, websockets, backend, python, founder]
+    priority: 10
+    bullets:
+      - text: "Building a real-time voice AI engine: VAD → streaming STT → LLM → neural TTS, interruptible, configured for English, Urdu, Arabic and Malay."
+        tags: [voice-ai, stt, tts, llm, vad, websockets, nlp, urdu]
+        priority: 10
+      - text: "Multi-tenant platform (Postgres row-level security, FastAPI control plane) with a browser Agent Studio. Release-candidate stage: web calls work, phone lines are built and tested offline but not yet connected."
+        tags: [backend, fastapi, postgres, multi-tenant, product]
+        priority: 7
+  - id: devsolve
+    org: Dev Solve (Bahria Student Solve)
+    place: Islamabad, Pakistan
+    role: Fellow Consultant, CS wing
+    dates: Sep. 2026 – Present
+    tags: [consulting, client, leadership]
+    priority: 5
+    bullets:
+      - text: "Run the CS wing's client work at Bahria's student consultation firm: outreach, scoping client problems into software and AI assignments, delivery with faculty-supervised teams."
+        tags: [consulting, client, leadership]
+  - id: finova
+    org: Finova Solutions (National Incubation Center)
+    place: Islamabad, Pakistan
+    role: Full Stack AI Developer Intern
+    dates: Jul. – Sep. 2026
+    tags: [ai, full-stack, voice-ai, dashboards, stt, tts, vad]
+    priority: 8
+    bullets:
+      - text: "Built real-time AI conversational pipelines and multi-tenant B2B client dashboards during a two-month internship."
+        tags: [voice-ai, full-stack, dashboards, ai]
+        priority: 8
+      - text: "Worked on STT/TTS latency and Voice Activity Detection edge cases through QA testing, and on LLM prompt quality."
+        tags: [stt, tts, vad, llm, qa, prompt-engineering]
+        priority: 6
+
+projects:
+  - id: wavia-p
+    name: Wavia
+    sub: Real-time voice AI engine
+    stack: "Python, FastAPI, WebSockets, VAD, STT, LLM, TTS, Postgres"
+    dates: 2025 – Present
+    link: { label: wavia.hamzicodes.me, url: "https://wavia.hamzicodes.me" }
+    tags: [voice-ai, ai, llm, stt, tts, backend, python, websockets]
+    priority: 9
+    bullets:
+      - text: "Release candidate (0.1.0-rc1) with 1,200+ automated tests; transcripts, summaries and signed webhooks after each call. Accuracy on live phone calls is not yet certified."
+        tags: [testing, backend, voice-ai]
+  - id: awaaz
+    name: Awaaz Khata
+    sub: Voice + document ledger, FYP (with Sameer Hassan)
+    stack: "Python, FastAPI, PostgreSQL, Speech, OCR"
+    dates: Sep. 2026 – Present
+    link: { label: awaazkhata.hamzicodes.me, url: "https://awaazkhata.hamzicodes.me" }
+    tags: [nlp, speech, ocr, fyp, urdu, backend, fastapi, postgres, ml]
+    priority: 9
+    bullets:
+      - text: "Ledger for Pakistani kiryana shops: code-switched Urdu / English / Roman Urdu speech and photographed bills become verified entries, with one-tap confirmation and offline-first design. In progress, with industrial partner Maalik Creative Engineers."
+        tags: [nlp, speech, ocr, urdu]
+        priority: 9
+      - text: "My part: the server side of sync, a PostgreSQL mirror with idempotent push and cursor-based pull endpoints, verified against a live server."
+        tags: [backend, fastapi, postgres, sync]
+        priority: 8
+  - id: spice
+    name: Spice Hut Ecosystem
+    sub: Client project at CINQ Studios
+    stack: "Flutter, iOS, POS, UI/UX"
+    dates: 2026
+    link: { label: App Store, url: "https://apps.apple.com/pk/app/spice-hut/id6759828497" }
+    tags: [flutter, mobile, ios, full-stack, client, ui-ux, delivery]
+    priority: 7
+    bullets:
+      - text: "Customer app, website and POS for a ~10-branch Canadian restaurant chain (client: Arfan Talat, CEO), built Mar–May 2026 and released on the Apple App Store."
+        tags: [flutter, mobile, ios, client]
+  - id: phaselock
+    name: PhaseLock
+    sub: Phase-gated planning for AI coding agents
+    stack: "Python, validator, agent adapters"
+    dates: 2026
+    link: { label: phaselock.hamzicodes.me, url: "https://phaselock.hamzicodes.me" }
+    tags: [ai-agents, python, tooling, open-source, llm]
+    priority: 6
+    bullets:
+      - text: "Model-agnostic framework where each project phase is recorded on disk and a validator checks the evidence before the phase can close."
+        tags: [ai-agents, tooling, python]
+  - id: tapvee
+    name: Tapvee
+    sub: NFC / QR table engagement for cafes
+    stack: "TypeScript, Fastify, PostgreSQL (RLS), PWA"
+    dates: 2026
+    link: { label: live demo, url: "https://tapvee-demo-hub.vercel.app" }
+    tags: [full-stack, typescript, postgres, multi-tenant, product, pwa, node]
+    priority: 5
+    bullets:
+      - text: "Multi-tenant hub and staff dashboard on Postgres row-level security, staff auth with live role checks, and a loyalty ledger. Demo deployed on Vercel and Neon; not yet piloted with a real cafe."
+        tags: [full-stack, postgres, typescript, multi-tenant, security]
+  - id: ctxbank
+    name: CTXbank
+    sub: Memory bank for AI coding agents (open source)
+    stack: "Go, CLI"
+    dates: 2026
+    link: { label: ctxbank.hamzicodes.me, url: "https://ctxbank.hamzicodes.me" }
+    tags: [ai-agents, go, cli, open-source, tooling]
+    priority: 4
+    bullets:
+      - text: "Local-first, deterministic CLI that keeps project context for AI coding agents across sessions."
+        tags: [go, cli, ai-agents]
+  - id: ids
+    name: "IDS: Requirements Classification"
+    sub: Academic project
+    stack: "Python, FastAPI, scikit-learn, Flutter"
+    dates: 2026
+    link: { label: GitHub, url: "https://github.com/hamziCodes/IDS_PROJECT-SRS_CLASSIFICATION" }
+    tags: [nlp, ml, python, fastapi, classification, data-science]
+    priority: 5
+    variants: [personal, scholarship]
+    bullets:
+      - text: "Text cleaning, TF-IDF and logistic regression to classify Software Requirement Specifications (PROMISE dataset), served through a FastAPI backend and Flutter client."
+        tags: [nlp, ml, classification]
+
+leadership:
+  - { text: "Alibaba Cloud AI Hackathon (2026): qualified; leading a student team.", tags: [ai, hackathon], variants: [personal, scholarship] }
+  - { text: "ELEVATE 2026, Islamabad: attendee.", tags: [community], variants: [personal] }
+  - { text: "Team Worth A While: member since Feb. 2025.", tags: [community], variants: [personal] }
+
+certifications:
+  - "Anthropic: Claude 101, AI Fluency (Framework & Foundations)"
+  - "Forage: Data Labeling and Data Analytics job simulations"
+  - "HP LIFE: Data Science & Analytics"
+
+skills:
+  - group: Languages & Core
+    items: [Python, TypeScript, JavaScript, Go, C++, Java, SQL, Dart, HTML/CSS]
+  - group: AI, ML & Voice
+    items: [LLMs, RAG, Prompt Engineering, NLP, Machine Learning, scikit-learn, Pandas, NumPy, VAD, Speech-to-Text (Gladia, Groq), Text-to-Speech (Uplift, ElevenLabs), WebSockets]
+  - group: Backend & Frameworks
+    items: [FastAPI, Node.js, Flutter, React, Tailwind CSS, Streamlit, PostgreSQL, Supabase, Firebase, MongoDB]
+  - group: Tools
+    items: [Git/GitHub, Docker, Vercel, Render, n8n, Figma, Cursor, Jupyter, LaTeX, QA Testing]
+
+languages: "English (fluent), Urdu (native)"
+interests: "Skateboarding, table tennis, basketball, automotive culture, UI/UX design"

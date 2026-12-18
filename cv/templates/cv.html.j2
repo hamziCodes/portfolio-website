@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{{ b.name }}: CV</title>
+<style>
+@page { size: {{ page }}; margin: {{ margin }}in {{ margin }}in; }
+* { box-sizing: border-box; }
+html { font-family: "Liberation Serif","Times New Roman",Times,serif; font-size: {{ pt }}pt; color:#000; line-height:1.22; }
+body { margin:0; }
+a { color:inherit; text-decoration:none; }
+h1 { text-align:center; font-size:2.15em; font-weight:700; margin:0 0 .15em; letter-spacing:.2px; }
+.contact { text-align:center; font-size:.86em; margin-bottom:.35em; }
+.contact span+span::before { content:" | "; }
+h2 { font-size:1.12em; font-weight:700; border-bottom:.8px solid #000; margin:.7em 0 .3em; padding-bottom:.05em; }
+.summary { text-align:justify; margin:0; }
+.row { display:flex; justify-content:space-between; align-items:baseline; gap:1em; }
+.row b { font-weight:700; white-space:nowrap; }
+.row i { font-style:italic; }
+.entry { margin-bottom:.4em; }
+.entry .row { break-after:avoid; }
+li { orphans:2; widows:2; }
+.sub { font-style:italic; }
+ul { margin:.1em 0 0; padding:0; list-style:none; }
+li { padding-left:1.1em; text-indent:-1.1em; text-align:justify; margin:.05em 0; }
+li::before { content:"–"; display:inline-block; width:1.1em; text-indent:0; }
+.plain li::before { content:""; width:0; }
+.plain li { padding-left:0; text-indent:0; }
+.skills p { margin:.08em 0; }
+.skills b { font-weight:700; }
+.pl { font-style:normal; font-size:.9em; }
+</style></head><body>
+<h1>{{ b.name }}</h1>
+<div class="contact">
+  {% if show_phone %}<span>{{ b.phone }}</span>{% endif %}<span><a href="mailto:{{ b.email }}">{{ b.email }}</a></span>
+  {% for l in b.links %}<span><a href="{{ l.url }}">{{ l.label }}</a></span>{% endfor %}<span>{{ b.location }}</span>
+</div>
+
+{% for s in sections %}
+{% if s == 'summary' %}
+<h2>Professional Summary</h2><p class="summary">{{ summary }}</p>
+{% elif s == 'education' %}
+<h2>Education</h2>
+{% for e in education %}<div class="entry">
+  <div class="row"><b>{{ e.org }}</b><b>{{ e.dates }}</b></div>
+  <div class="row"><i>{{ e.role }}</i><i>{{ e.place }}</i></div>
+  {% if e.bullets %}<ul>{% for x in e.bullets %}<li>{{ x.text }}</li>{% endfor %}</ul>{% endif %}
+</div>{% endfor %}
+{% elif s == 'experience' %}
+<h2>Experience</h2>
+{% for e in experience %}<div class="entry">
+  <div class="row"><b>{{ e.org }}</b><b>{{ e.dates }}</b></div>
+  <div class="row"><i>{{ e.role }}</i><i>{{ e.place }}</i></div>
+  <ul>{% for x in e.bullets %}<li>{{ x.text }}</li>{% endfor %}</ul>
+</div>{% endfor %}
+{% elif s == 'projects' %}
+<h2>Projects</h2>
+{% for p in projects %}<div class="entry">
+  <div class="row"><span><b>{{ p.name }}</b>{% if p.sub %}: {{ p.sub }}{% endif %} | <i>{{ p.stack }}</i>{% if p.link %} | <a class="pl" href="{{ p.link.url }}">{{ p.link.label }}</a>{% endif %}</span><b>{{ p.dates }}</b></div>
+  <ul>{% for x in p.bullets %}<li>{{ x.text }}</li>{% endfor %}</ul>
+</div>{% endfor %}
+{% elif s == 'leadership' and leadership %}
+<h2>Leadership &amp; Achievements</h2><ul>{% for x in leadership %}<li>{{ x.text }}</li>{% endfor %}</ul>
+{% elif s == 'certifications' %}
+<h2>Certifications &amp; Courses</h2>{% if cert_inline %}<p class="summary">{{ certifications|join(" · ") }}</p>{% else %}<ul>{% for x in certifications %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+{% elif s == 'skills' %}
+<h2>Technical Skills</h2><div class="skills">{% for g in skills %}<p><b>{{ g.group }}:</b> {{ g['items']|join(', ') }}</p>{% endfor %}</div>
+{% elif s == 'interests' %}
+<h2>Languages &amp; Interests</h2><div class="skills"><p><b>Languages:</b> {{ languages }}</p><p><b>Interests:</b> {{ interests }}</p></div>
+{% endif %}
+{% endfor %}
+</body></html>

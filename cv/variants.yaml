@@ -1,0 +1,36 @@
+# How each CV is assembled. Change layout rules here; change CONTENT in data/cv.yaml.
+# sections   : order on the page
+# max_pages  : build shrinks the font until it fits; it errors if it cannot
+# bullets    : max bullets per entry
+# limits     : max entries per section
+# skip_projects: project ids left out (they are already in Experience)
+# cert_inline : certifications as one line
+# filename   : output name in cv/out/
+page: Letter
+variants:
+  jobs:
+    filename: Hamza_Sultan_CV_Jobs.pdf
+    max_pages: 1
+    bullets: 2
+    sections: [summary, education, experience, projects, skills, certifications]
+    limits: { projects: 3, experience: 4 }
+    skip_projects: [wavia-p, spice, ctxbank, ids]   # already covered under Experience / lower priority
+    cert_inline: true
+    base_pt: 10
+    show_phone: true
+  personal:
+    filename: Hamza_Sultan_CV_Personal.pdf
+    max_pages: 2
+    bullets: 2
+    sections: [summary, education, experience, projects, leadership, certifications, skills, interests]
+    limits: { projects: 7 }
+    base_pt: 10.5
+    show_phone: true
+  scholarship:
+    filename: Hamza_Sultan_CV_Scholarship.pdf
+    max_pages: 2
+    bullets: 2
+    sections: [summary, education, projects, experience, leadership, certifications, skills]
+    limits: { projects: 5 }
+    base_pt: 10.5
+    show_phone: true

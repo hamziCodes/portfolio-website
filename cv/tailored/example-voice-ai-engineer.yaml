@@ -1,0 +1,9 @@
+# A tailored CV = one small file per application. Copy this, rename, edit, run: python cv/build.py
+# Output: cv/out/tailored/<filename-of-this-file>.pdf
+company: Example Co
+role: Voice AI Engineer
+base: jobs                 # jobs | personal | scholarship  (layout + page limit)
+# Words from the job ad. Items whose tags/text match float to the top;
+# weak matches drop first when space is short.
+keywords: [voice-ai, stt, tts, llm, websockets, python, fastapi, vad, latency, realtime]
+# summary: "Optional: replace the summary for this application only."
